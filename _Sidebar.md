@@ -1,4 +1,4 @@
-- [Debugging]()
+- [Debugging](https://github.com/xtenzQ/Uni-Infosec/wiki/Debugging)
 - [Return address flooding]()
 - [Buffer overflow]()
 - [Socket]()
