@@ -9,7 +9,7 @@ void main(){
 ```
 Compile it with following commands and execute it:
 ```
-$ gcc –m32 -o ex1 ex1.c
+$ gcc -o ex1 ex1.c
 ```
 Using `objdump` command get ASM code for `main` function:
 ```
@@ -18,25 +18,21 @@ $ vi ex1.txt
 /main
 ```
 `main` function code:
-```
-0804841c <main>:
- 804841c:       55                      push   ebp
- 804841d:       89 e5                   mov    ebp,esp
- 804841f:       83 e4 f0                and    esp,0xfffffff0
- 8048422:       83 ec 20                sub    esp,0x20
- 8048425:       c7 44 24 1c 1e 00 00    mov    DWORD PTR [esp+0x1c],0x1e
- 804842c:       00
- 804842d:       8b 44 24 1c             mov    eax, DWORD PTR [esp+0x1c]
- 8048431:       89 44 24 04             mov    DWORD PTR [esp+0x4],eax
- 8048435:       c7 04 24 e4 84 04 08    mov    DWORD PTR [esp],0x80484e4
- 804843c:       e8 af fe ff ff          call   80482f0 <printf@plt>
- 8048441:       c9                      leave
- 8048442:       c3                      ret
- 8048443:       66 90                   xchg   ax,ax
- 8048445:       66 90                   xchg   ax,ax
- 8048447:       66 90                   xchg   ax,ax
- 8048449:       66 90                   xchg   ax,ax
- 804844b:       66 90                   xchg   ax,ax
- 804844d:       66 90                   xchg   ax,ax
- 804844f:       90                      nop
+```Assembly
+ 0000000000001139 <main>:
+     1139:   55                      push   rbp
+     113a:   48 89 e5                mov    rbp,rsp
+     113d:   48 83 ec 10             sub    rsp,0x10
+     1141:   c7 45 fc 1e 00 00 00    mov    DWORD PTR [rbp-0x4],0x1e
+     1148:   8b 45 fc                mov    eax,DWORD PTR [rbp-0x4]
+     114b:   89 c6                   mov    esi,eax
+     114d:   48 8d 3d b0 0e 00 00    lea    rdi,[rip+0xeb0]        # 2004 <_IO_stdin_used+0x4>
+     1154:   b8 00 00 00 00          mov    eax,0x0
+     1159:   e8 d2 fe ff ff          call   1030 <printf@plt>
+     115e:   90                      nop
+     115f:   c9                      leave
+     1160:   c3                      ret
+     1161:   66 2e 0f 1f 84 00 00    nop    WORD PTR cs:[rax+rax*1+0x0]
+     1168:   00 00 00
+     116b:   0f 1f 44 00 00          nop    DWORD PTR [rax+rax*1+0x0]
 ```
