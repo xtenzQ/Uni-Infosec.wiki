@@ -1,5 +1,3 @@
-# Setup
-
 ## Debugging, Flooding return address, Buffer overflow
 
 - [Manjaro KDE 18.0 (x64)](https://manjaro.org/download/official/kde/) - I use this OS on my laptop
