@@ -36,3 +36,14 @@ $ vi ex1.txt
      1168:   00 00 00
      116b:   0f 1f 44 00 00          nop    DWORD PTR [rax+rax*1+0x0]
 ```
+
+Let's have a look at the code:
+
+| # | Command | Description | Register changes |
+| -- | ------- | ----------- | --------------- |
+| 1 | `push rbp` | remember previous `rbp` in stack | `rbp` decreased by `0x4` | 
+| 2 | `mov rbp, rsp` | reset `rbp` | move `rsp` to `rbp` |
+| 3 | `sub rsp, 0x10` | move down `rsp` | `esp` = `esp` - `0x20` |
+| 4 | `mov DWORD PTR [rbp-0x4], 0x1e` | move `30` (`0x1e`) to byte memory address `rbp-0x4` | - |
+| 5 |  `mov eax, DWORD PTR [rbp-0x4]` | move value `30` from memory address `rbp-0x4` to `eax` register" | |
+| 6 |  | | |
