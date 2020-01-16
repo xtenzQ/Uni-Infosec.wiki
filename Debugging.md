@@ -7,7 +7,8 @@ void main() {
    printf("x is %d\n", x);
 }
 ```
-Compile it with following commands and execute it:
+Compile it with following commands and execute it.
+> Don't compile it with `-m32` under x64 OS!
 ```
 $ gcc -o ex1 ex1.c
 ```
@@ -54,6 +55,24 @@ Let's have a look at the code:
 | 11 | `leave` | | |
 | 12 | `ret` | | |
 
+### `int x; x = 30`
+
+These operators matches ASM code at `0x1141` address. It takes HEX representation of value `30` (`0x1e`) and moves it to 4 byte (DWORD) memory cell at `[rbp-0x4]` address:
+```Assembly
+1141:   c7 45 fc 1e 00 00 00    mov    DWORD PTR [rbp-0x4],0x1e
+```
+And then the value available at `[rbp-0x4]` address is moved to `eax` register:
+```Assembly
+1148:   8b 45 fc                mov    eax,DWORD PTR [rbp-0x4]
+```
+
+### `printf()` function
+
+String is stored by `0x2004` address according to this code line:
+```Assembly
+114d:   48 8d 3d b0 0e 00 00    lea    rdi,[rip+0xeb0]        # 2004 <_IO_stdin_used+0x4>
+```
+Let's jump to address `0x2004` in code:
 ```Assembly
 0000000000002000 <_IO_stdin_used>:
      2000:   01 00                   add    DWORD PTR [rax],eax
@@ -61,6 +80,7 @@ Let's have a look at the code:
      2004:   78 20                   js     2026 <__GNU_EH_FRAME_HDR+0x16>
      2006:   69 73 20 25 64 0a 00    imul   esi,DWORD PTR [rbx+0x20],0xa6425
 ```
+We can see `78 20 69 73 20 25 64 0a 00` and if we put it in [HEX to ASCII converter](https://www.rapidtables.com/convert/number/hex-to-ascii.html) we will get `x is %d` string
 
 ```Assembly
 0000000000002000 <_IO_stdin_used>:
