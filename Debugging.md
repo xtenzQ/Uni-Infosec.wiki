@@ -53,3 +53,19 @@ Let's have a look at the code:
 | 10 | `nop` | | |
 | 11 | `leave` | | |
 | 12 | `ret` | | |
+
+```Assembly
+0000000000002000 <_IO_stdin_used>:
+     2000:   01 00                   add    DWORD PTR [rax],eax
+     2002:   02 00                   add    al,BYTE PTR [rax]
+     2004:   78 20                   js     2026 <__GNU_EH_FRAME_HDR+0x16>
+     2006:   69 73 20 25 64 0a 00    imul   esi,DWORD PTR [rbx+0x20],0xa6425
+```
+
+```Assembly
+0000000000002000 <_IO_stdin_used>:
+     2000:   01 00                   add    DWORD PTR [rax],eax
+     2002:   02 00                   add    al,BYTE PTR [rax]
+     2004:   78 20                   js     2026 <__GNU_EH_FRAME_HDR+0x16>
+     2006:   69 73 20 25 64 0a 00    imul   esi,DWORD PTR [rbx+0x20],0xa6425
+```
