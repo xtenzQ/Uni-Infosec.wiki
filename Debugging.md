@@ -81,11 +81,9 @@ Let's jump to address `0x2004` in code:
      2006:   69 73 20 25 64 0a 00    imul   esi,DWORD PTR [rbx+0x20],0xa6425
 ```
 We can see `78 20 69 73 20 25 64 0a 00` and if we put it in [HEX to ASCII converter](https://www.rapidtables.com/convert/number/hex-to-ascii.html) we will get `x is %d` string
-
 ```Assembly
-0000000000002000 <_IO_stdin_used>:
-     2000:   01 00                   add    DWORD PTR [rax],eax
-     2002:   02 00                   add    al,BYTE PTR [rax]
-     2004:   78 20                   js     2026 <__GNU_EH_FRAME_HDR+0x16>
-     2006:   69 73 20 25 64 0a 00    imul   esi,DWORD PTR [rbx+0x20],0xa6425
+0000000000001030 <printf@plt>:
+     1030:   ff 25 e2 2f 00 00       jmp    QWORD PTR [rip+0x2fe2]        # 4018 <printf@GLIBC_2.2.5>
+     1036:   68 00 00 00 00          push   0x0
+     103b:   e9 e0 ff ff ff          jmp    1020 <.plt>
 ```
