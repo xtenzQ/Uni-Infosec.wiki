@@ -55,6 +55,8 @@ Let's have a look at the code:
 | 11 | `leave` | | |
 | 12 | `ret` | | |
 
+## Some moments
+
 ### `int x; x = 30`
 
 These operators matches ASM code at `0x1141` address. It takes HEX representation of value `30` (`0x1e`) and moves it to 4 byte (DWORD) memory cell at `[rbp-0x4]` address:
