@@ -1,7 +1,7 @@
 Create new `ex1.c` file and put in code below:
 ```C
 #include <stdio.h>
-void main(){
+void main() {
    int x;
    x=30;
    printf("x is %d\n", x);
@@ -45,5 +45,11 @@ Let's have a look at the code:
 | 2 | `mov rbp, rsp` | reset `rbp` | move `rsp` to `rbp` |
 | 3 | `sub rsp, 0x10` | move down `rsp` | `esp` = `esp` - `0x20` |
 | 4 | `mov DWORD PTR [rbp-0x4], 0x1e` | move `30` (`0x1e`) to byte memory address `rbp-0x4` | - |
-| 5 |  `mov eax, DWORD PTR [rbp-0x4]` | move value `30` from memory address `rbp-0x4` to `eax` register" | |
-| 6 |  | | |
+| 5 | `mov eax, DWORD PTR [rbp-0x4]` | move value `30` from memory address `rbp-0x4` to `eax` register" | |
+| 6 | `esi,eax` | | |
+| 7 | `lea rdi,[rip+0xeb0] # 2004 <_IO_stdin_used+0x4>` | | |
+| 8 | `mov eax,0x0` | | |
+| 9 | `call 1030 <printf@plt>` | | |
+| 10 | `nop` | | |
+| 11 | `leave` | | |
+| 12 | `ret` | | |
