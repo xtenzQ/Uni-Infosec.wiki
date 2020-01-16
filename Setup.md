@@ -17,3 +17,8 @@ Clone `.gdbinit` from [xtenzQ/Gdbinit](https://github.com/xtenzQ/Gdbinit/):
 git clone git://github.com/xtenzQ/Gdbinit/
 ```
 And copy to `$HOME/.gdbinit`
+
+## OpenSSL
+
+Please, install OpenSSL on your virtual Linux OS. We use v1.0.1f to show how Heartbleed vulnerability works
+- [OpenSSL v1.0.1f](https://ftp.openssl.org/source/old/1.0.1/openssl-1.0.1f.tar.gz)
