@@ -1,3 +1,9 @@
+Before starting please [set up environment](https://github.com/xtenzQ/Uni-Infosec/wiki/Setup)
+
+I also recommend to use [X86 Disassembly Wikibook](https://en.wikibooks.org/wiki/X86_Disassembly/Functions_and_Stack_Frames) as additional literature.
+
+## Example
+
 Create new `ex1.c` file and put in code below:
 ```C
 #include <stdio.h>
@@ -44,10 +50,10 @@ Let's have a look at the code:
 | -- | ------- | ----------- |
 | 1 | `push rbp` | save the value of `rbp` |
 | 2 | `mov rbp, rsp` | `rbp` now points to the top of the stack |
-| 3 | `sub rsp, 0x10` | move down `rsp` | `esp` = `esp` - `0x20` |
-| 4 | `mov DWORD PTR [rbp-0x4], 0x1e` | move `30` (`0x1e`) to byte memory address `rbp-0x4` | - |
+| 3 | `sub rsp, 0x10` | space allocated on the stack for the variable `x` |
+| 4 | `mov DWORD PTR [rbp-0x4], 0x1e` | move `30` (`0x1e`) to 4-byte memory space at address of `rbp-0x4` |
 | 5 | `mov eax, DWORD PTR [rbp-0x4]` | move value `30` from memory address `rbp-0x4` to `eax` register" | |
-| 6 | `esi,eax` | | |
+| 6 | `esi,eax` | remove space for local variables, by reverting esp to its old value |
 | 7 | `lea rdi,[rip+0xeb0] # 2004 <_IO_stdin_used+0x4>` | | |
 | 8 | `mov eax,0x0` | | |
 | 9 | `call 1030 <printf@plt>` | | |
