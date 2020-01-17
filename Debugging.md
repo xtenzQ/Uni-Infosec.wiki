@@ -40,10 +40,10 @@ $ vi ex1.txt
 
 Let's have a look at the code:
 
-| # | Command | Description | Register changes |
-| -- | ------- | ----------- | --------------- |
-| 1 | `push rbp` | remember previous `rbp` in stack | `rbp` decreased by `0x8` | 
-| 2 | `mov rbp, rsp` | reset `rbp` | move `rsp` to `rbp` |
+| # | Command | Description |
+| -- | ------- | ----------- |
+| 1 | `push rbp` | save the value of `rbp` |
+| 2 | `mov rbp, rsp` | `rbp` now points to the top of the stack |
 | 3 | `sub rsp, 0x10` | move down `rsp` | `esp` = `esp` - `0x20` |
 | 4 | `mov DWORD PTR [rbp-0x4], 0x1e` | move `30` (`0x1e`) to byte memory address `rbp-0x4` | - |
 | 5 | `mov eax, DWORD PTR [rbp-0x4]` | move value `30` from memory address `rbp-0x4` to `eax` register" | |
